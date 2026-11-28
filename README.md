@@ -73,12 +73,6 @@ args = ["-y", "github:firmianaQ/claude-code-mcp"]
 CLAUDE_BIN = "/path/to/claude"
 ```
 
-### Claude Code
-
-```bash
-claude mcp add claude-code -e CLAUDE_BIN="$(which claude)" -- npx -y github:firmianaQ/claude-code-mcp
-```
-
 To pin a version, append a tag or commit: `github:firmianaQ/claude-code-mcp#v0.2.0`. To run a local checkout instead, use `"command": "node"` with `"args": ["/absolute/path/to/claude-code-mcp/dist/index.js"]` after `npm install`.
 
 `CLAUDE_BIN` is optional. Without it, the Agent SDK's bundled Claude Code binary is used.
