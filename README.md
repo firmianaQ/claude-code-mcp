@@ -38,14 +38,22 @@ Authentication follows standard Claude Code rules: either log in locally with `c
 
 ## Registering in Other Harnesses
 
+The server runs straight from GitHub with `npx`; nothing needs to be cloned or built by hand. The first start installs and builds it (about 20 seconds), and later starts use npm's cache.
+
+```bash
+npx -y github:firmianaQ/claude-code-mcp
+```
+
+> Note: `npx claude-code-mcp` (without `github:`) runs an unrelated npm package of the same name.
+
 ### Generic MCP JSON (`mcpServers`)
 
 ```json
 {
   "mcpServers": {
     "claude-code": {
-      "command": "node",
-      "args": ["/absolute/path/to/claude-code-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "github:firmianaQ/claude-code-mcp"],
       "env": {
         "CLAUDE_BIN": "/path/to/claude"
       }
@@ -58,12 +66,22 @@ Authentication follows standard Claude Code rules: either log in locally with `c
 
 ```toml
 [mcp_servers.claude-code]
-command = "node"
-args = ["/absolute/path/to/claude-code-mcp/dist/index.js"]
+command = "npx"
+args = ["-y", "github:firmianaQ/claude-code-mcp"]
 
 [mcp_servers.claude-code.env]
 CLAUDE_BIN = "/path/to/claude"
 ```
+
+### Claude Code
+
+```bash
+claude mcp add claude-code -e CLAUDE_BIN="$(which claude)" -- npx -y github:firmianaQ/claude-code-mcp
+```
+
+To pin a version, append a tag or commit: `github:firmianaQ/claude-code-mcp#v0.2.0`. To run a local checkout instead, use `"command": "node"` with `"args": ["/absolute/path/to/claude-code-mcp/dist/index.js"]` after `npm install`.
+
+`CLAUDE_BIN` is optional. Without it, the Agent SDK's bundled Claude Code binary is used.
 
 ## Tools Overview
 
