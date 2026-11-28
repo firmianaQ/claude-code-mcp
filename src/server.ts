@@ -31,7 +31,7 @@ async function wrapTool<T>(fn: () => Promise<T>) {
 export function createClaudeMcpServer(claudeClient: ClaudeCodeClient): McpServer {
   const server = new McpServer({
     name: "claude-code-mcp",
-    version: "0.2.0",
+    version: "0.2.1",
   });
 
   server.registerTool(

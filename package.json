@@ -1,6 +1,6 @@
 {
   "name": "claude-code-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Expose Claude Code as an autonomous coding subagent over MCP (stdio), mirroring codex-mcp's async session & control architecture.",
   "type": "module",
   "bin": {
