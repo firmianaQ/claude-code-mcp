@@ -1,0 +1,27 @@
+{
+  "name": "claude-code-mcp",
+  "version": "0.2.0",
+  "description": "Expose Claude Code as an autonomous coding subagent over MCP (stdio), mirroring codex-mcp's async session & control architecture.",
+  "type": "module",
+  "bin": {
+    "claude-code-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.14.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.332",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
