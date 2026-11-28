@@ -85,6 +85,10 @@ To pin a version, append a tag or commit: `github:firmianaQ/claude-code-mcp#v0.2
 4. **`claude_wait`** — Polls/waits on a `sessionId` up to `waitSeconds` and returns a `SessionSnapshot`.
 5. **`claude_control`** — Sends `steer`, `interrupt`, `respond` (accepts both native `{ behavior: "allow" | "deny" }` and `codex-mcp` shorthand `{ decision: "accept" | "decline" }`), or `close`.
 
+## Optional Antigravity Skill
+
+A ready-to-use dispatch skill is included at `skills/claude-dispatch/SKILL.md`. Copy it to `~/.gemini/config/skills/claude-dispatch/SKILL.md` to standardize model confirmation, sync/async subagent dispatch, permission-mode choice, and read-only review guardrails.
+
 ## Session Lifecycle
 
 - **One turn at a time.** `claude_run` on a session that is still `running` or `awaiting_response` returns an error. Use `claude_wait`, `claude_control steer` (`"now"` joins the running turn; `"next"`/`"later"` queue another turn), or `claude_control interrupt`.
